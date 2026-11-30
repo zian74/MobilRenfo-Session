@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-11-30T10:50:00.000Z",
+  "exportedAt": "2026-11-30T12:00:00.000Z",
   "profile": {
     "name": "",
     "niveau": "débutant",
@@ -494,7 +494,8 @@
           "temps_travail": null,
           "repos": 90,
           "charge": "poids du corps",
-          "notes": ""
+          "notes": "",
+          "exercise_nom": "Squat"
         },
         {
           "id": 2,
@@ -507,7 +508,8 @@
           "temps_travail": null,
           "repos": 90,
           "charge": "poids du corps, haltères en option",
-          "notes": ""
+          "notes": "",
+          "exercise_nom": "Fente avant"
         },
         {
           "id": 3,
@@ -520,7 +522,8 @@
           "temps_travail": null,
           "repos": 90,
           "charge": "poids du corps, haltères en option",
-          "notes": "8 répétitions par jambe"
+          "notes": "8 répétitions par jambe",
+          "exercise_nom": "Step-up"
         },
         {
           "id": 4,
@@ -533,7 +536,8 @@
           "temps_travail": null,
           "repos": 90,
           "charge": "poids du corps",
-          "notes": ""
+          "notes": "",
+          "exercise_nom": "Hip thrust"
         },
         {
           "id": 5,
@@ -546,7 +550,8 @@
           "temps_travail": null,
           "repos": 90,
           "charge": "poids du corps",
-          "notes": ""
+          "notes": "",
+          "exercise_nom": "Fente latérale"
         },
         {
           "id": 6,
@@ -559,7 +564,8 @@
           "temps_travail": 30,
           "repos": 60,
           "charge": "poids du corps",
-          "notes": ""
+          "notes": "",
+          "exercise_nom": "Planche"
         },
         {
           "id": 7,
@@ -572,7 +578,8 @@
           "temps_travail": 45,
           "repos": 30,
           "charge": "tapis",
-          "notes": ""
+          "notes": "",
+          "exercise_nom": "Mobilité hanche 90/90"
         }
       ],
       "created_at": 1762862400000,
@@ -599,7 +606,8 @@
           "temps_travail": null,
           "repos": 90,
           "charge": "poids du corps",
-          "notes": ""
+          "notes": "",
+          "exercise_nom": "Squat"
         },
         {
           "id": 9,
@@ -612,7 +620,8 @@
           "temps_travail": null,
           "repos": 90,
           "charge": "poids du corps, haltères en option",
-          "notes": "10 répétitions par jambe"
+          "notes": "10 répétitions par jambe",
+          "exercise_nom": "Fente bulgare"
         },
         {
           "id": 10,
@@ -625,7 +634,8 @@
           "temps_travail": null,
           "repos": 90,
           "charge": "haltères 2 x 8 kg",
-          "notes": ""
+          "notes": "",
+          "exercise_nom": "Soulevé de terre roumain"
         },
         {
           "id": 11,
@@ -638,7 +648,8 @@
           "temps_travail": null,
           "repos": 90,
           "charge": "haltères 2 x 10 kg",
-          "notes": ""
+          "notes": "",
+          "exercise_nom": "Soulevé de terre jambes tendues"
         },
         {
           "id": 12,
@@ -651,7 +662,8 @@
           "temps_travail": null,
           "repos": 60,
           "charge": "poids du corps",
-          "notes": "15 par jambe"
+          "notes": "15 par jambe",
+          "exercise_nom": "Élévation des mollets sur une jambe"
         },
         {
           "id": 13,
@@ -664,7 +676,8 @@
           "temps_travail": 40,
           "repos": 60,
           "charge": "poids du corps",
-          "notes": ""
+          "notes": "",
+          "exercise_nom": "Planche"
         },
         {
           "id": 14,
@@ -677,7 +690,8 @@
           "temps_travail": null,
           "repos": 30,
           "charge": "poids du corps",
-          "notes": "12 par jambe"
+          "notes": "12 par jambe",
+          "exercise_nom": "Mobilité cheville genou-au-mur"
         }
       ],
       "created_at": 1762862400000,
@@ -704,7 +718,8 @@
           "temps_travail": null,
           "repos": 90,
           "charge": "haltères 2 x 8 kg",
-          "notes": ""
+          "notes": "",
+          "exercise_nom": "Soulevé de terre roumain"
         },
         {
           "id": 16,
@@ -717,7 +732,8 @@
           "temps_travail": null,
           "repos": 90,
           "charge": "haltères 2 x 10 kg",
-          "notes": ""
+          "notes": "",
+          "exercise_nom": "Soulevé de terre jambes tendues"
         },
         {
           "id": 17,
@@ -730,7 +746,8 @@
           "temps_travail": null,
           "repos": 90,
           "charge": "poids du corps",
-          "notes": ""
+          "notes": "",
+          "exercise_nom": "Hip thrust"
         },
         {
           "id": 18,
@@ -743,7 +760,8 @@
           "temps_travail": null,
           "repos": 60,
           "charge": "haltère 12 kg",
-          "notes": ""
+          "notes": "",
+          "exercise_nom": "Rowing haltère un bras"
         },
         {
           "id": 19,
@@ -756,7 +774,8 @@
           "temps_travail": 30,
           "repos": 60,
           "charge": "poids du corps",
-          "notes": ""
+          "notes": "",
+          "exercise_nom": "Planche latérale"
         },
         {
           "id": 20,
@@ -769,7 +788,8 @@
           "temps_travail": 45,
           "repos": 30,
           "charge": "tapis",
-          "notes": ""
+          "notes": "",
+          "exercise_nom": "Mobilité hanche 90/90"
         },
         {
           "id": 21,
@@ -782,7 +802,8 @@
           "temps_travail": null,
           "repos": 30,
           "charge": "poids du corps",
-          "notes": "12 par jambe"
+          "notes": "12 par jambe",
+          "exercise_nom": "Mobilité cheville genou-au-mur"
         }
       ],
       "created_at": 1762862400000,
@@ -809,7 +830,8 @@
           "temps_travail": null,
           "repos": 90,
           "charge": "haltères 2 x 10 kg",
-          "notes": ""
+          "notes": "",
+          "exercise_nom": "Squat"
         },
         {
           "id": 23,
@@ -822,7 +844,8 @@
           "temps_travail": null,
           "repos": 90,
           "charge": "haltères 2 x 8 kg",
-          "notes": "10 par jambe"
+          "notes": "10 par jambe",
+          "exercise_nom": "Fente bulgare"
         },
         {
           "id": 24,
@@ -835,7 +858,8 @@
           "temps_travail": null,
           "repos": 90,
           "charge": "haltères 2 x 6 kg",
-          "notes": "10 par jambe"
+          "notes": "10 par jambe",
+          "exercise_nom": "Step-up"
         },
         {
           "id": 25,
@@ -848,7 +872,8 @@
           "temps_travail": null,
           "repos": 60,
           "charge": "poids du corps",
-          "notes": ""
+          "notes": "",
+          "exercise_nom": "Élévation des mollets debout"
         },
         {
           "id": 26,
@@ -861,7 +886,8 @@
           "temps_travail": null,
           "repos": 60,
           "charge": "poids du corps",
-          "notes": "15 par jambe"
+          "notes": "15 par jambe",
+          "exercise_nom": "Élévation des mollets sur une jambe"
         },
         {
           "id": 27,
@@ -874,7 +900,8 @@
           "temps_travail": null,
           "repos": 90,
           "charge": "poids du corps",
-          "notes": ""
+          "notes": "",
+          "exercise_nom": "Fente latérale"
         },
         {
           "id": 28,
@@ -887,7 +914,8 @@
           "temps_travail": 45,
           "repos": 60,
           "charge": "poids du corps",
-          "notes": ""
+          "notes": "",
+          "exercise_nom": "Planche latérale"
         },
         {
           "id": 29,
@@ -900,7 +928,8 @@
           "temps_travail": null,
           "repos": 30,
           "charge": "poids du corps",
-          "notes": "12 par jambe"
+          "notes": "12 par jambe",
+          "exercise_nom": "Mobilité cheville genou-au-mur"
         }
       ],
       "created_at": 1762862400000,
@@ -927,7 +956,8 @@
           "temps_travail": null,
           "repos": 90,
           "charge": "haltères 2 x 8 kg",
-          "notes": ""
+          "notes": "",
+          "exercise_nom": "Fente avant"
         },
         {
           "id": 31,
@@ -940,7 +970,8 @@
           "temps_travail": null,
           "repos": 90,
           "charge": "haltères 2 x 12 kg",
-          "notes": ""
+          "notes": "",
+          "exercise_nom": "Soulevé de terre roumain"
         },
         {
           "id": 32,
@@ -953,7 +984,8 @@
           "temps_travail": null,
           "repos": 90,
           "charge": "haltère 16 kg sur les hanches",
-          "notes": ""
+          "notes": "",
+          "exercise_nom": "Hip thrust"
         },
         {
           "id": 33,
@@ -966,7 +998,8 @@
           "temps_travail": null,
           "repos": 90,
           "charge": "haltères 2 x 10 kg",
-          "notes": ""
+          "notes": "",
+          "exercise_nom": "Soulevé de terre jambes tendues"
         },
         {
           "id": 34,
@@ -979,7 +1012,8 @@
           "temps_travail": null,
           "repos": 60,
           "charge": "haltère 16 kg",
-          "notes": ""
+          "notes": "",
+          "exercise_nom": "Rowing haltère un bras"
         },
         {
           "id": 35,
@@ -992,7 +1026,8 @@
           "temps_travail": 45,
           "repos": 60,
           "charge": "poids du corps",
-          "notes": ""
+          "notes": "",
+          "exercise_nom": "Planche"
         },
         {
           "id": 36,
@@ -1005,7 +1040,8 @@
           "temps_travail": 40,
           "repos": 60,
           "charge": "poids du corps",
-          "notes": ""
+          "notes": "",
+          "exercise_nom": "Planche latérale"
         },
         {
           "id": 37,
@@ -1018,7 +1054,8 @@
           "temps_travail": 45,
           "repos": 30,
           "charge": "tapis",
-          "notes": ""
+          "notes": "",
+          "exercise_nom": "Mobilité hanche 90/90"
         }
       ],
       "created_at": 1762862400000,

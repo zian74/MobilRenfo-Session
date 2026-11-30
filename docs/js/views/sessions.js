@@ -56,15 +56,26 @@ export async function renderSessions() {
         throw new Error('Fichier JSON de session invalide (objet session, ou export avec « sessions », attendu)');
       }
       let known = null;
-      try { known = new Set((await get('/api/exercises')).exercises.map((e) => e.id)); } catch { known = null; }
+      let byName = null;
+      try {
+        const exs = (await get('/api/exercises')).exercises;
+        known = new Set(exs.map((e) => e.id));
+        byName = new Map(exs.map((e) => [e.nom.trim().toLowerCase(), e.id]));
+      } catch { known = null; }
       let count = 0;
       for (const s of toImport) {
         const items = (Array.isArray(s.items) ? s.items : []).map((it) => {
           const exId = it?.exercise_id != null ? Number(it.exercise_id) : null;
-          const ok = exId == null || known === null || known.has(exId);
+          const wantedName = (it.exercise_nom || it.nom || it.nom_libre || '').trim();
+          let finalId = exId != null && known !== null && known.has(exId) ? exId : null;
+          if (finalId == null && wantedName && byName !== null) {
+            // Liaison par nom : l'exercice de la bibliotheque porte le meme nom que celui du pack
+            const match = byName.get(wantedName.toLowerCase());
+            if (match != null) finalId = match;
+          }
           return {
-            exercise_id: ok ? exId : null,
-            nom_libre: ok ? (it.nom_libre || it.nom || '') : (it.exercise_nom || it.nom || it.nom_libre || 'Exercice importé'),
+            exercise_id: finalId,
+            nom_libre: finalId != null ? (it.nom_libre || it.nom || '') : (wantedName || 'Exercice importé'),
             series: it.series ?? null,
             repetitions: it.repetitions ?? null,
             temps_travail: it.temps_travail ?? null,

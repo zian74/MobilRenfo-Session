@@ -798,6 +798,7 @@ export function importData(obj) {
       session_id: Number(s?.id) || 0,
       ordre: idx,
       exercise_id: it?.exercise_id != null ? Number(it.exercise_id) : null,
+      exercise_nom: str(it?.exercise_nom || it?.nom || '', { max: 120 }),
       nom_libre: str(it?.nom_libre, { max: 120 }),
       series: intOrNull(it?.series, { min: 0, max: 1000 }),
       repetitions: intOrNull(it?.repetitions, { min: 0, max: 10000 }),
@@ -873,6 +874,12 @@ export function importData(obj) {
       it.id = nid;
       it.session_id = nsid;
       it.exercise_id = it.exercise_id != null && exMap.has(it.exercise_id) ? exMap.get(it.exercise_id) : null;
+      if (it.exercise_id == null && (it.exercise_nom || it.nom_libre)) {
+        // Liaison par nom vers une fiche existante (ou fraichement importee) pour eviter les blocs libres
+        const wanted = (it.exercise_nom || it.nom_libre).trim().toLowerCase();
+        const match = data.exercises.find((x) => x.nom.trim().toLowerCase() === wanted);
+        if (match) it.exercise_id = match.id;
+      }
     }
     data.sessions.push(s);
   }
