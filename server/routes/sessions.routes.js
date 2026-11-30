@@ -23,7 +23,7 @@ function sessionWithExercises(db, id, userId) {
               e.niveau AS exercise_niveau, e.equipement AS exercise_equipement,
               e.series_defaut AS exercise_series_defaut, e.repetitions_defaut AS exercise_repetitions_defaut,
               e.temps_travail_defaut AS exercise_temps_travail_defaut, e.repos_defaut AS exercise_repos_defaut,
-              e.charge_conseille AS exercise_charge_conseille
+              e.charge_conseille AS exercise_charge_conseille, e.media_url AS exercise_media_url
        FROM session_exercises se
        LEFT JOIN exercises e ON e.id = se.exercise_id
        WHERE se.session_id = ? ORDER BY se.ordre ASC, se.id ASC`

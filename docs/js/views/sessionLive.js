@@ -1,5 +1,5 @@
 import { get } from '../api.js';
-import { h, clear, loading, emptyState } from '../ui.js';
+import { h, clear, loading, emptyState, mediaPreview } from '../ui.js';
 
 const COUNTDOWN_AVANT = 10;
 const TEMPS_PAR_REP = 3;
@@ -75,6 +75,7 @@ export async function renderSessionLive(sessionId) {
     const temps = it.temps_travail ?? it.exercise_temps_travail_defaut ?? 0;
     return {
       title: it.exercise_nom || it.nom_libre || 'Bloc libre',
+      media: it.exercise_media_url || '',
       series: rawSeries > 0 ? rawSeries : 1,
       reps,
       work: temps > 0 ? temps : (reps > 0 ? reps * TEMPS_PAR_REP : 0),
@@ -109,6 +110,7 @@ export async function renderExerciseLive(exerciseId) {
   const delai = Number.isInteger(ex.delai_debut_defaut) && ex.delai_debut_defaut >= 0 ? ex.delai_debut_defaut : COUNTDOWN_AVANT;
   const steps = [{
     title: ex.nom,
+    media: ex.media_url || '',
     series: ex.series_defaut > 0 ? ex.series_defaut : 1,
     reps,
     work: ex.temps_travail_defaut > 0 ? ex.temps_travail_defaut : (reps > 0 ? reps * TEMPS_PAR_REP : 0),
@@ -141,6 +143,7 @@ function renderLiveRun({ title, steps, countdownAvant, backHash, retourAuCalme =
   activeRun = run;
   run.audio?.resume();
 
+  const mediaEl = h('div', { class: 'live-media' }, '');
   const phaseEl = h('div', { class: 'live-phase' }, '');
   const exEl = h('div', { class: 'live-exercise' }, '');
   const seriesEl = h('div', { class: 'live-series' }, '');
@@ -152,7 +155,7 @@ function renderLiveRun({ title, steps, countdownAvant, backHash, retourAuCalme =
   const controls = h('div', { class: 'live-controls' });
   const countEl = h('span', { class: 'muted small' }, '');
   const stage = h('div', { class: 'live-stage intro' },
-    exEl, phaseEl, seriesEl, metaEl, timerEl, progressBar, nextEl, controls);
+    mediaEl, exEl, phaseEl, seriesEl, metaEl, timerEl, progressBar, nextEl, controls);
 
   const totalSeries = steps.reduce((a, s) => a + s.series, 0);
 
@@ -209,6 +212,7 @@ function renderLiveRun({ title, steps, countdownAvant, backHash, retourAuCalme =
   function paint() {
     stage.className = `live-stage ${run.phase}${run.paused ? ' paused' : ''}`;
     if (run.phase === 'done') {
+      clear(mediaEl);
       phaseEl.textContent = 'Séance terminée';
       exEl.textContent = 'Bravo ! 🎉';
       seriesEl.textContent = '';
@@ -216,6 +220,8 @@ function renderLiveRun({ title, steps, countdownAvant, backHash, retourAuCalme =
       nextEl.textContent = retourAuCalme ? `Retour au calme : ${retourAuCalme}` : '';
     } else {
       const it = steps[run.ei];
+      clear(mediaEl);
+      if (it.media) { const m = mediaPreview(it.media, { small: true }); if (m) mediaEl.append(m); }
       phaseEl.textContent = { intro: 'Prépare-toi…', work: 'Travail', rest: 'Repos' }[run.phase];
       exEl.textContent = `${run.ei + 1}. ${it.title}`;
       const serieParts = [`Série ${run.si}/${it.series}`];

@@ -172,6 +172,7 @@ function attachExerciseInfo(item) {
   return {
     ...item,
     exercise_nom: ex?.nom ?? '',
+    exercise_media_url: ex?.media_url ?? '',
     exercise_categorie: ex?.categorie ?? null,
     exercise_groupe: ex?.groupe_musculaire ?? '',
     exercise_equipement: ex?.equipement ?? [],
