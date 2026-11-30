@@ -100,7 +100,7 @@ export async function renderExercises() {
         h('div', { class: 'row' }, h('h3', {}, ex.nom), h('div', { style: 'margin-left:auto' }, star)),
         h('div', { class: 'meta' },
           badge(ex.categorie === 'renforcement' ? 'Renforcement' : 'Mobilité', ex.categorie),
-          badge(ACTIVITES.find(([v]) => v === (ex.activite || 'générale'))?.[1] ?? 'Générale'),
+          ...(ex.activites || [ex.activite || 'générale']).map((v) => badge(ACTIVITES.find(([a]) => a === v)?.[1] ?? 'Générale')),
           badge(ex.niveau),
           ex.groupe_musculaire ? badge(ex.groupe_musculaire) : null),
         ex.media_url ? mediaPreview(ex.media_url, { small: true }) : null,
@@ -134,7 +134,7 @@ export async function renderExercises() {
       if (Array.isArray(obj)) obj = { exercises: obj, sessions: [], planned: [] };
       else if (obj && typeof obj === 'object') obj = { sessions: [], planned: [], ...obj };
       const res = importData(obj);
-      toast(`Import réussi : +${res.added.exercises} exercice(s), les fiches existantes sont conservées`, 'success');
+      toast(`Import réussi : +${res.added.exercises} exercice(s)${res.merged?.exercises ? `, ${res.merged.exercises} fiche(s) fusionnée(s) (activités ajoutées)` : ''}`, 'success');
       await refreshFacets();
       await load();
     } catch (e) {
@@ -172,7 +172,9 @@ export async function renderExerciseForm(id) {
 
   const nom = input('text', { required: true, maxlength: 120, value: ex?.nom ?? '' });
   const categorie = select(CATEGORIES, { value: ex?.categorie ?? 'renforcement' });
-  const activite = select(ACTIVITES, { value: ex?.activite ?? 'générale' });
+  const curAct = ex?.activites ?? [ex?.activite ?? 'générale'];
+  const actChecks = ACTIVITES.map(([v]) => { const cb = input('checkbox', {}); cb.checked = curAct.includes(v); return cb; });
+  const activite = h('div', { class: 'field-row' }, ...ACTIVITES.map(([v, l], i) => h('label', { class: 'checkbox-field' }, actChecks[i], l)));
   const groupe = input('text', { maxlength: 80, list: 'groupes-list', value: ex?.groupe_musculaire ?? '', placeholder: 'ex. pectoraux, chaîne postérieure, hanches' });
   const datalist = h('datalist', { id: 'groupes-list' });
   try {
@@ -234,7 +236,7 @@ export async function renderExerciseForm(id) {
   const form = h('form', { class: 'card' });
   form.append(err,
     field('Nom de l’exercice *', nom),
-    h('div', { class: 'field-row' }, field('Catégorie', categorie), field('Activité', activite), field('Niveau', niveau), field('Groupe musculaire', groupe)),
+    h('div', { class: 'field-row' }, field('Catégorie', categorie), field('Activités', activite, { hint: 'Plusieurs choix possibles' }), field('Niveau', niveau), field('Groupe musculaire', groupe)),
     field('Équipement', equipement, { hint: 'Valeurs séparées par des virgules' }),
     field('Description des étapes', description),
     field('Média (URL image/vidéo)', media),
@@ -260,7 +262,7 @@ export async function renderExerciseForm(id) {
     const body = {
       nom: nom.value.trim(),
       categorie: categorie.value,
-      activite: activite.value,
+      activites: actChecks.map((cb, i) => (cb.checked ? ACTIVITES[i][0] : null)).filter(Boolean),
       groupe_musculaire: groupe.value.trim(),
       niveau: niveau.value,
       equipement: parseList(equipement.value),

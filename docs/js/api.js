@@ -30,6 +30,15 @@ function emptyData() {
 
 let data = loadJSON(DATA_KEY, null) || emptyData();
 
+// Migration multi-activites : les anciennes fiches (activite unique) deviennent activites: [ ... ]
+for (const e of data.exercises || []) {
+  if (!Array.isArray(e.activites)) {
+    e.activites = [e.activite || 'générale'].filter((a) => ACTIVITES.includes(a));
+    if (!e.activites.length) e.activites = ['générale'];
+    delete e.activite;
+  }
+}
+
 function persist() {
   saveJSON(DATA_KEY, data);
 }
@@ -96,11 +105,17 @@ function estimatedDuration(items) {
   return Math.round(total / 60);
 }
 
+function normalizeActivites(body) {
+  const raw = Array.isArray(body?.activites) ? body.activites : (body?.activite ? [body.activite] : []);
+  const list = raw.filter((a) => ACTIVITES.includes(a));
+  return list.length ? [...new Set(list)].slice(0, 4) : ['générale'];
+}
+
 function parseExerciseInput(body) {
   return {
     nom: str(body?.nom, { max: 120, required: true }),
     categorie: oneOf(str(body?.categorie, { max: 30 }), CATEGORIES, 'renforcement'),
-    activite: oneOf(str(body?.activite, { max: 30 }), ACTIVITES, 'générale'),
+    activites: normalizeActivites(body),
     groupe_musculaire: str(body?.groupe_musculaire, { max: 80 }),
     niveau: oneOf(str(body?.niveau, { max: 30 }), NIVEAUX, 'débutant'),
     equipement: strArray(body?.equipement, { maxItems: 20, maxLen: 40 }),
@@ -458,7 +473,7 @@ async function route(method, path, body) {
       list = list.filter((e) => [e.nom, e.description, e.groupe_musculaire, ...e.tags].join(' ').toLowerCase().includes(needle));
     }
     if (q.get('categorie') && CATEGORIES.includes(q.get('categorie'))) list = list.filter((e) => e.categorie === q.get('categorie'));
-    if (q.get('activite') && ACTIVITES.includes(q.get('activite'))) list = list.filter((e) => (e.activite || 'générale') === q.get('activite'));
+    if (q.get('activite') && ACTIVITES.includes(q.get('activite'))) list = list.filter((e) => (e.activites || [e.activite || 'générale']).includes(q.get('activite')));
     if (q.get('niveau') && NIVEAUX.includes(q.get('niveau'))) list = list.filter((e) => e.niveau === q.get('niveau'));
     if (q.get('groupe')) list = list.filter((e) => e.groupe_musculaire === q.get('groupe'));
     if (q.get('equipement')) list = list.filter((e) => e.equipement.includes(q.get('equipement')));
@@ -822,10 +837,29 @@ export function importData(obj) {
     updated_at: str(p?.updated_at, { max: 40 }) || new Date().toISOString(),
   }));
   const exMap = new Map();
+  let addedEx = 0;
+  let mergedEx = 0;
   for (const e of clean.exercises) {
-    const nid = nextId('exercise');
-    exMap.set(e.id, nid);
-    data.exercises.push({ ...e, id: nid });
+    const existing = data.exercises.find((x) => x.nom.trim().toLowerCase() === e.nom.trim().toLowerCase());
+    if (existing) {
+      // Fusion : la fiche existante garde ses donnees, on complete activites et champs vides
+      const acts = new Set(existing.activites || [existing.activite || 'générale']);
+      for (const a of e.activites || []) acts.add(a);
+      existing.activites = [...acts];
+      delete existing.activite;
+      if (!existing.media_url && e.media_url) existing.media_url = e.media_url;
+      if (!existing.description && e.description) existing.description = e.description;
+      if (!existing.groupe_musculaire && e.groupe_musculaire) existing.groupe_musculaire = e.groupe_musculaire;
+      existing.tags = [...new Set([...(existing.tags || []), ...(e.tags || [])])];
+      existing.updated_at = Date.now();
+      exMap.set(e.id, existing.id);
+      mergedEx++;
+    } else {
+      const nid = nextId('exercise');
+      exMap.set(e.id, nid);
+      data.exercises.push({ ...e, id: nid });
+      addedEx++;
+    }
   }
   const sessMap = new Map();
   const itemMap = new Map();
@@ -857,6 +891,7 @@ export function importData(obj) {
   return {
     ok: true,
     counts: { exercises: data.exercises.length, sessions: data.sessions.length, planned: data.planned.length },
-    added: { exercises: clean.exercises.length, sessions: clean.sessions.length, planned: clean.planned.length },
+    added: { exercises: addedEx, sessions: clean.sessions.length, planned: clean.planned.length },
+    merged: { exercises: mergedEx },
   };
 }
