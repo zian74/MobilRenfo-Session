@@ -113,7 +113,8 @@ test('exemple: docs/exemple-session-trail.json est importable (session liée à 
   assert.equal(plank.series, 3);
   importData(JSON.parse(fs.readFileSync(new URL('../docs/exercices-trail.json', import.meta.url), 'utf8')));
   const list = await get('/api/exercises?activite=trail');
-  assert.equal(list.exercises.length, 15);
+  // Fusion multi-activites : les 5 fiches homonymes sont fusionnees, pas dupliquees (5 + 10 - 5)
+  assert.equal(list.exercises.length, 10);
   resetLocalData();
 });
 
@@ -152,8 +153,9 @@ test('V2 static: import = fusion, les fiches existantes ne sont pas écrasées',
 
   importData(ex);
   list = await get('/api/exercises');
-  assert.equal(list.exercises.length, 15);
-  assert.equal(new Set(list.exercises.map((e) => e.id)).size, 15);
+  // Re-import : fusion par nom, aucun doublon cree
+  assert.equal(list.exercises.length, 13);
+  assert.equal(new Set(list.exercises.map((e) => e.id)).size, 13);
   const detail = await get(`/api/sessions/${s.session.id}`);
   assert.equal(detail.session.nom, 'Jambes perso');
   assert.equal(detail.session.items[0].exercise_id, a.exercise.id);

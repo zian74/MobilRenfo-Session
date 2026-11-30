@@ -10,7 +10,7 @@ const CSP = [
   "default-src 'self'",
   "script-src 'self'",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data:",
+  "img-src 'self' data: https://spotebi.com",
   "media-src 'self'",
   "connect-src 'self'",
   "font-src 'self'",

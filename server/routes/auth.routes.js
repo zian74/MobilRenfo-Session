@@ -89,7 +89,10 @@ router.put('/me', requireAuth, (req, res) => {
 router.get('/me/export', requireAuth, (req, res) => {
   const db = getDb();
   const uid = req.user.id;
-  const exercises = db.prepare('SELECT * FROM exercises WHERE user_id = ? ORDER BY id').all(uid).map((r) => ({ ...r, equipement: JSON.parse(r.equipement), tags: JSON.parse(r.tags) }));
+  const exercises = db.prepare('SELECT * FROM exercises WHERE user_id = ? ORDER BY id').all(uid).map((r) => {
+    const activites = JSON.parse(r.activites || '[]');
+    return { ...r, activites, activite: activites[0] || 'générale', equipement: JSON.parse(r.equipement), tags: JSON.parse(r.tags) };
+  });
   const sessions = db.prepare('SELECT * FROM sessions WHERE user_id = ? ORDER BY id').all(uid);
   const sessionExercises = db.prepare(
     'SELECT se.* FROM session_exercises se JOIN sessions s ON s.id = se.session_id WHERE s.user_id = ? ORDER BY se.session_id, se.ordre'

@@ -37,7 +37,7 @@ CREATE TABLE IF NOT EXISTS exercises (
   user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   nom TEXT NOT NULL,
   categorie TEXT NOT NULL CHECK (categorie IN ('renforcement','mobilité')),
-  activite TEXT NOT NULL DEFAULT 'générale' CHECK (activite IN ('générale','course à pied','trail','golf')),
+  activites TEXT NOT NULL DEFAULT '[]',
   groupe_musculaire TEXT NOT NULL DEFAULT '',
   niveau TEXT NOT NULL DEFAULT 'débutant' CHECK (niveau IN ('débutant','intermédiaire','avancé')),
   equipement TEXT NOT NULL DEFAULT '[]',
@@ -174,8 +174,47 @@ function migrate() {
   if (!exCols.includes('delai_debut_defaut')) {
     db.exec('ALTER TABLE exercises ADD COLUMN delai_debut_defaut INTEGER');
   }
-  if (!exCols.includes('activite')) {
-    db.exec("ALTER TABLE exercises ADD COLUMN activite TEXT NOT NULL DEFAULT 'générale'");
+  if (exCols.includes('activite')) {
+    // Migration multi-activites : activite (valeur unique) -> activites (tableau JSON)
+    db.pragma('foreign_keys = OFF');
+    db.pragma('legacy_alter_table = ON');
+    db.exec(`
+      ALTER TABLE exercises RENAME TO exercises_old;
+      CREATE TABLE exercises (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        nom TEXT NOT NULL,
+        categorie TEXT NOT NULL CHECK (categorie IN ('renforcement','mobilité')),
+        activites TEXT NOT NULL DEFAULT '[]',
+        groupe_musculaire TEXT NOT NULL DEFAULT '',
+        niveau TEXT NOT NULL DEFAULT 'débutant' CHECK (niveau IN ('débutant','intermédiaire','avancé')),
+        equipement TEXT NOT NULL DEFAULT '[]',
+        description TEXT NOT NULL DEFAULT '',
+        media_url TEXT NOT NULL DEFAULT '',
+        series_defaut INTEGER,
+        repetitions_defaut INTEGER,
+        temps_travail_defaut INTEGER,
+        repos_defaut INTEGER,
+        delai_debut_defaut INTEGER,
+        charge_conseille TEXT NOT NULL DEFAULT '',
+        tags TEXT NOT NULL DEFAULT '[]',
+        favori INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT NOT NULL DEFAULT (datetime('now')),
+        updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+      );
+      INSERT INTO exercises (id, user_id, nom, categorie, activites, groupe_musculaire, niveau, equipement, description, media_url,
+        series_defaut, repetitions_defaut, temps_travail_defaut, repos_defaut, delai_debut_defaut, charge_conseille, tags, favori, created_at, updated_at)
+        SELECT id, user_id, nom, categorie,
+          CASE WHEN activite IS NULL OR activite = '' THEN '["générale"]' ELSE json_array(activite) END,
+          groupe_musculaire, niveau, equipement, description, media_url,
+          series_defaut, repetitions_defaut, temps_travail_defaut, repos_defaut, delai_debut_defaut, charge_conseille, tags, favori, created_at, updated_at
+        FROM exercises_old;
+      DROP TABLE exercises_old;
+      CREATE INDEX IF NOT EXISTS idx_exercises_user ON exercises(user_id);
+      CREATE INDEX IF NOT EXISTS idx_exercises_nom ON exercises(user_id, nom);
+    `);
+    db.pragma('legacy_alter_table = OFF');
+    db.pragma('foreign_keys = ON');
   }
   const sessCols = db.prepare('PRAGMA table_info(sessions)').all().map((c) => c.name);
   if (!sessCols.includes('categorie')) {
