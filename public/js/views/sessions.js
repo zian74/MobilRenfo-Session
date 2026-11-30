@@ -1,5 +1,5 @@
 import { get, post, put, del } from '../api.js';
-import { h, clear, field, input, select, textarea, errorBox, toast, confirmDialog, badge, emptyState, loading, modal, formatDuree } from '../ui.js';
+import { h, clear, field, input, select, textarea, errorBox, toast, confirmDialog, badge, emptyState, loading, modal, formatDuree, mediaPreview } from '../ui.js';
 
 const TYPES = [['renforcement', 'Renforcement'], ['mobilité', 'Mobilité'], ['mixte', 'Mixte']];
 const CATEGORIES = [['renforcement', 'Renforcement'], ['mobilité', 'Mobilité']];
@@ -443,6 +443,7 @@ export function buildReadSheet(session, { extraActions = null } = {}) {
       progressP.textContent = `${checked.size}/${session.items.length} exercices cochés`;
     });
     row.append(cb, h('div', { class: 'ri-body' },
+      it.exercise_media_url ? h('div', { class: 'ri-media' }, mediaPreview(it.exercise_media_url, { small: true })) : null,
       h('div', { class: 'ri-name' }, `${i + 1}. ${itemTitle(it)}`),
       h('div', { class: 'ri-params' }, itemParamsText(it) || '—'),
       it.notes ? h('div', { class: 'ri-params' }, `Note : ${it.notes}`) : null,
