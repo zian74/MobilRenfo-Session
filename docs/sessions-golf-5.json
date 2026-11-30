@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-11-26T15:30:00.000Z",
+  "exportedAt": "2026-11-30T10:50:00.000Z",
   "profile": {
     "name": "",
     "niveau": "débutant",
@@ -13,7 +13,6 @@
       "id": 1,
       "nom": "Squat gobelet",
       "categorie": "renforcement",
-      "activite": "golf",
       "groupe_musculaire": "quadriceps, fessiers",
       "niveau": "débutant",
       "equipement": [
@@ -34,13 +33,15 @@
       ],
       "favori": true,
       "created_at": 1762862400000,
-      "updated_at": 1762862400000
+      "updated_at": 1762862400000,
+      "activites": [
+        "golf"
+      ]
     },
     {
       "id": 2,
       "nom": "Fente arrière avec rotation",
       "categorie": "renforcement",
-      "activite": "golf",
       "groupe_musculaire": "quadriceps, fessiers, obliques",
       "niveau": "intermédiaire",
       "equipement": [
@@ -61,47 +62,55 @@
       ],
       "favori": false,
       "created_at": 1762862400000,
-      "updated_at": 1762862400000
+      "updated_at": 1762862400000,
+      "activites": [
+        "golf"
+      ]
     },
     {
       "id": 3,
       "nom": "Soulevé de terre roumain",
       "categorie": "renforcement",
-      "activite": "golf",
       "groupe_musculaire": "ischio-jambiers, fessiers",
       "niveau": "intermédiaire",
       "equipement": [
         "haltères",
         "barre"
       ],
-      "description": "Debout, jambes légèrement fléchies, haltères le long des cuisses, dos neutre. Pousse les hanches en arrière jusqu'à sentir l'étirement des ischios, puis redresse en serrant les fessiers. La chaîne postérieure bien tonique stabilise la posture penchée du golf et protège le bas du dos.",
+      "description": "Debout, jambes légèrement fléchies et écartées largeur de hanches, haltères ou barre le long des cuisses, dos neutre. Pousse les hanches en arrière en gardant le dos droit jusqu'à sentir l'étirement derrière les cuisses, barre proche des jambes. Redresse les hanches en serrant les fessiers. Renforce la chaîne postérieure sollicitée en descente et en fin de foulée.",
       "media_url": "https://spotebi.com/wp-content/uploads/2015/05/romanian-deadlift-exercise-illustration.jpg",
       "series_defaut": 4,
       "repetitions_defaut": 10,
       "temps_travail_defaut": null,
       "repos_defaut": 90,
-      "charge_conseille": "haltères 2 x 10 kg",
+      "charge_conseille": "haltères 2 x 8 kg",
       "tags": [
         "chaîne postérieure",
         "ischios",
-        "posture"
+        "descente",
+        "posture",
+        "prévention"
       ],
       "favori": false,
       "created_at": 1762862400000,
-      "updated_at": 1762862400000
+      "updated_at": 1762862400000,
+      "activites": [
+        "course à pied",
+        "trail",
+        "golf"
+      ]
     },
     {
       "id": 4,
       "nom": "Hip thrust",
       "categorie": "renforcement",
-      "activite": "golf",
       "groupe_musculaire": "fessiers",
       "niveau": "débutant",
       "equipement": [
         "banc",
         "poids du corps"
       ],
-      "description": "Omoplates sur un banc, pieds à plat au sol, genoux à 90°. Pousse les hanches vers le haut jusqu'à l'alignement épaules-hanches-genoux, serre les fessiers 2 secondes en haut. Les fessiers sont le moteur de la rotation des hanches au downswing.",
+      "description": "Omoplates hautes posées sur un banc, pieds à plat au sol largeur de hanches, genoux fléchis à 90°. Pousse les hanches vers le haut jusqu'à aligner épaules, hanches et genoux, en serrant fort les fessiers 2 secondes en haut, puis redescends sans poser les fessiers au sol. Développe la puissance des fessiers, moteur principal des montées en trail.",
       "media_url": "https://spotebi.com/wp-content/uploads/2026/10/dumbbell-hip-thrust.jpg",
       "series_defaut": 4,
       "repetitions_defaut": 12,
@@ -110,25 +119,31 @@
       "charge_conseille": "poids du corps",
       "tags": [
         "fessiers",
-        "hanche",
-        "puissance"
+        "puissance",
+        "montée",
+        "hanche"
       ],
       "favori": false,
       "created_at": 1762862400000,
-      "updated_at": 1762862400000
+      "updated_at": 1762862400000,
+      "activites": [
+        "course à pied",
+        "trail",
+        "golf"
+      ]
     },
     {
       "id": 5,
       "nom": "Fente bulgare",
       "categorie": "renforcement",
-      "activite": "golf",
       "groupe_musculaire": "quadriceps, fessiers",
       "niveau": "intermédiaire",
       "equipement": [
-        "banc",
-        "haltères"
+        "poids du corps",
+        "haltères",
+        "banc"
       ],
-      "description": "Pied arrière sur un banc, grand pas en avant, descends le bassin jusqu'à la parallèle de la cuisse avant, genou stable. Remonte en poussant dans le talon avant. Développe la force unilatérale et l'équilibre, nécessaires pour tenir la posture en fente du swing sans bouger les hanches.",
+      "description": "Pied arrière posé sur un banc, un grand pas en avant avec la jambe avant. Descends le bassin en gardant le torse droit jusqu'à ce que la cuisse avant soit parallèle au sol, genou avant stable au-dessus de la cheville. Remonte en poussant dans le talon avant. Excellent pour la stabilité et la force unilatérale utile sur les sentiers irréguliers.",
       "media_url": "https://spotebi.com/wp-content/uploads/2015/05/bulgarian-split-squat-exercise-illustration.jpg",
       "series_defaut": 3,
       "repetitions_defaut": 10,
@@ -136,19 +151,23 @@
       "repos_defaut": 90,
       "charge_conseille": "poids du corps, haltères en option",
       "tags": [
-        "unilatéral",
+        "jambes",
+        "fente",
         "stabilité",
-        "jambes"
+        "unilatéral"
       ],
       "favori": false,
       "created_at": 1762862400000,
-      "updated_at": 1762862400000
+      "updated_at": 1762862400000,
+      "activites": [
+        "trail",
+        "golf"
+      ]
     },
     {
       "id": 6,
       "nom": "Planche avec toucher d'épaule",
       "categorie": "renforcement",
-      "activite": "golf",
       "groupe_musculaire": "gainage, abdominaux, épaules",
       "niveau": "intermédiaire",
       "equipement": [
@@ -168,13 +187,15 @@
       ],
       "favori": false,
       "created_at": 1762862400000,
-      "updated_at": 1762862400000
+      "updated_at": 1762862400000,
+      "activites": [
+        "golf"
+      ]
     },
     {
       "id": 7,
       "nom": "Pallof press",
       "categorie": "renforcement",
-      "activite": "golf",
       "groupe_musculaire": "obliques, transverse, gainage profond",
       "niveau": "avancé",
       "equipement": [
@@ -194,40 +215,46 @@
       ],
       "favori": false,
       "created_at": 1762862400000,
-      "updated_at": 1762862400000
+      "updated_at": 1762862400000,
+      "activites": [
+        "golf"
+      ]
     },
     {
       "id": 8,
       "nom": "Rowing haltère un bras",
       "categorie": "renforcement",
-      "activite": "golf",
       "groupe_musculaire": "grand dorsal, rhomboïdes, biceps",
       "niveau": "intermédiaire",
       "equipement": [
         "haltère",
         "banc"
       ],
-      "description": "Un genou et une main sur un banc, dos parallèle au sol, haltère dans l'autre main. Tire le coude le long du corps en serrant l'omoplate, redescends lentement. Alterne les côtés. Un dos fort maintient l'angle du buste et la vitesse de la tête de club.",
+      "description": "Un genou et une main posés sur un banc, dos parallèle au sol, haltère dans l'autre main bras tendu. Tire le coude le long du corps jusqu'à la hanche en serrant l'omoplate, puis redescends lentement. Alterne les côtés. Renforce le dos et la stabilité du tronc, utile pour garder une bonne posture sur les longues montées.",
       "media_url": "https://spotebi.com/wp-content/uploads/2016/02/lawnmower-pull-exercise-illustration-spotebi.jpg",
       "series_defaut": 3,
       "repetitions_defaut": 12,
       "temps_travail_defaut": null,
       "repos_defaut": 60,
-      "charge_conseille": "haltère 14 kg",
+      "charge_conseille": "haltère 12 kg",
       "tags": [
         "dos",
         "tirage",
+        "unilatéral",
         "posture"
       ],
       "favori": false,
       "created_at": 1762862400000,
-      "updated_at": 1762862400000
+      "updated_at": 1762862400000,
+      "activites": [
+        "trail",
+        "golf"
+      ]
     },
     {
       "id": 9,
       "nom": "Élévation latérale",
       "categorie": "renforcement",
-      "activite": "golf",
       "groupe_musculaire": "deltoïdes, épaules",
       "niveau": "débutant",
       "equipement": [
@@ -246,13 +273,15 @@
       ],
       "favori": false,
       "created_at": 1762862400000,
-      "updated_at": 1762862400000
+      "updated_at": 1762862400000,
+      "activites": [
+        "golf"
+      ]
     },
     {
       "id": 10,
       "nom": "Presse à cuisses",
       "categorie": "renforcement",
-      "activite": "golf",
       "groupe_musculaire": "quadriceps, fessiers",
       "niveau": "intermédiaire",
       "equipement": [
@@ -272,19 +301,21 @@
       ],
       "favori": false,
       "created_at": 1762862400000,
-      "updated_at": 1762862400000
+      "updated_at": 1762862400000,
+      "activites": [
+        "golf"
+      ]
     },
     {
       "id": 11,
-      "nom": "Gainage latéral (planche latérale)",
+      "nom": "Planche latérale",
       "categorie": "renforcement",
-      "activite": "golf",
       "groupe_musculaire": "obliques, carré des lombes",
       "niveau": "débutant",
       "equipement": [
         "poids du corps"
       ],
-      "description": "Allongé sur le côté, appui sur l'avant-bras et le bord du pied, hanche levée, corps aligné. Tiens en serrant les abdominaux. Alterne les côtés. Les obliques bien toniques limitent la flexion latérale du buste pendant le swing et protègent les lombaires.",
+      "description": "Allongé sur le côté, appui sur l'avant-bras (coude sous l'épaule) et le bord externe du pied, hanche levée, corps aligné. Tiens la position en serrant les abdominaux et les fessiers. Alterne les côtés. Gainage latéral qui protège le bassin sur les dévers et les changements de direction en descente.",
       "media_url": "https://spotebi.com/wp-content/uploads/2014/10/side-plank-exercise-illustration.jpg",
       "series_defaut": 3,
       "repetitions_defaut": null,
@@ -294,17 +325,22 @@
       "tags": [
         "gainage",
         "latéral",
+        "isométrie",
+        "hanche",
         "obliques"
       ],
       "favori": false,
       "created_at": 1762862400000,
-      "updated_at": 1762862400000
+      "updated_at": 1762862400000,
+      "activites": [
+        "trail",
+        "golf"
+      ]
     },
     {
       "id": 12,
       "nom": "Rotation thoracique assis",
       "categorie": "mobilité",
-      "activite": "golf",
       "groupe_musculaire": "colonne thoracique, grand dorsal",
       "niveau": "débutant",
       "equipement": [
@@ -326,19 +362,21 @@
       ],
       "favori": false,
       "created_at": 1762862400000,
-      "updated_at": 1762862400000
+      "updated_at": 1762862400000,
+      "activites": [
+        "golf"
+      ]
     },
     {
       "id": 13,
       "nom": "Mobilité hanche 90/90",
       "categorie": "mobilité",
-      "activite": "golf",
-      "groupe_musculaire": "hanches, rotateurs internes/externes",
+      "groupe_musculaire": "hanches, rotateurs externes",
       "niveau": "débutant",
       "equipement": [
         "tapis"
       ],
-      "description": "Assis au sol, jambe avant pliée à 90° devant, jambe arrière pliée à 90° sur le côté. Fais basculer le bassin d'avant en arrière pour échanger les positions des jambes, dos droit. Assouplit les rotateurs de hanche qui pivotent dans le backswing et le downswing.",
+      "description": "Assis au sol, une jambe pliée à 90° devant toi, l'autre pliée à 90° sur le côté, pieds à plat. En gardant le dos droit, fais basculer le bassin d'avant en arrière pour passer d'une hanche à l'autre, puis change de jambe. Assouplit les rotateurs de hanche, sollicités dans chaque foulée sur terrain varié.",
       "media_url": "https://spotebi.com/wp-content/uploads/2017/08/hip-external-rotation-exercise-illustration-spotebi.jpg",
       "series_defaut": 3,
       "repetitions_defaut": null,
@@ -348,17 +386,22 @@
       "tags": [
         "mobilité",
         "hanche",
-        "rotation"
+        "rotation",
+        "foulée"
       ],
       "favori": false,
       "created_at": 1762862400000,
-      "updated_at": 1762862400000
+      "updated_at": 1762862400000,
+      "activites": [
+        "course à pied",
+        "trail",
+        "golf"
+      ]
     },
     {
       "id": 14,
       "nom": "World's greatest stretch",
       "categorie": "mobilité",
-      "activite": "golf",
       "groupe_musculaire": "hanches, thoracique, ischios, chevilles",
       "niveau": "intermédiaire",
       "equipement": [
@@ -378,13 +421,16 @@
       ],
       "favori": false,
       "created_at": 1762862400000,
-      "updated_at": 1762862400000
+      "updated_at": 1762862400000,
+      "activites": [
+        "course à pied",
+        "golf"
+      ]
     },
     {
       "id": 15,
       "nom": "Étirement du grand dorsal en rotation",
       "categorie": "mobilité",
-      "activite": "golf",
       "groupe_musculaire": "grand dorsal, lombaires, épaules",
       "niveau": "débutant",
       "equipement": [
@@ -405,7 +451,10 @@
       ],
       "favori": false,
       "created_at": 1762862400000,
-      "updated_at": 1762862400000
+      "updated_at": 1762862400000,
+      "activites": [
+        "golf"
+      ]
     }
   ],
   "sessions": [

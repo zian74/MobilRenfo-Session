@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-11-26T15:30:00.000Z",
+  "exportedAt": "2026-11-30T10:50:00.000Z",
   "profile": {
     "name": "",
     "niveau": "débutant",
@@ -13,7 +13,6 @@
       "id": 1,
       "nom": "Squat",
       "categorie": "renforcement",
-      "activite": "trail",
       "groupe_musculaire": "quadriceps, fessiers",
       "niveau": "débutant",
       "equipement": [
@@ -33,13 +32,16 @@
       ],
       "favori": true,
       "created_at": 1762862400000,
-      "updated_at": 1762862400000
+      "updated_at": 1762862400000,
+      "activites": [
+        "course à pied",
+        "trail"
+      ]
     },
     {
       "id": 2,
       "nom": "Fente avant",
       "categorie": "renforcement",
-      "activite": "trail",
       "groupe_musculaire": "quadriceps, fessiers",
       "niveau": "débutant",
       "equipement": [
@@ -56,17 +58,21 @@
       "tags": [
         "jambes",
         "fente",
-        "montée"
+        "montée",
+        "foulée"
       ],
       "favori": false,
       "created_at": 1762862400000,
-      "updated_at": 1762862400000
+      "updated_at": 1762862400000,
+      "activites": [
+        "course à pied",
+        "trail"
+      ]
     },
     {
       "id": 3,
       "nom": "Fente bulgare",
       "categorie": "renforcement",
-      "activite": "trail",
       "groupe_musculaire": "quadriceps, fessiers",
       "niveau": "intermédiaire",
       "equipement": [
@@ -89,13 +95,16 @@
       ],
       "favori": false,
       "created_at": 1762862400000,
-      "updated_at": 1762862400000
+      "updated_at": 1762862400000,
+      "activites": [
+        "trail",
+        "golf"
+      ]
     },
     {
       "id": 4,
       "nom": "Step-up",
       "categorie": "renforcement",
-      "activite": "trail",
       "groupe_musculaire": "quadriceps, fessiers",
       "niveau": "débutant",
       "equipement": [
@@ -114,17 +123,21 @@
         "jambes",
         "montée",
         "box",
-        "côte"
+        "côte",
+        "propulsion"
       ],
       "favori": false,
       "created_at": 1762862400000,
-      "updated_at": 1762862400000
+      "updated_at": 1762862400000,
+      "activites": [
+        "course à pied",
+        "trail"
+      ]
     },
     {
       "id": 5,
       "nom": "Soulevé de terre roumain",
       "categorie": "renforcement",
-      "activite": "trail",
       "groupe_musculaire": "ischio-jambiers, fessiers",
       "niveau": "intermédiaire",
       "equipement": [
@@ -141,17 +154,23 @@
       "tags": [
         "chaîne postérieure",
         "ischios",
-        "descente"
+        "descente",
+        "posture",
+        "prévention"
       ],
       "favori": false,
       "created_at": 1762862400000,
-      "updated_at": 1762862400000
+      "updated_at": 1762862400000,
+      "activites": [
+        "course à pied",
+        "trail",
+        "golf"
+      ]
     },
     {
       "id": 6,
       "nom": "Hip thrust",
       "categorie": "renforcement",
-      "activite": "trail",
       "groupe_musculaire": "fessiers",
       "niveau": "débutant",
       "equipement": [
@@ -168,17 +187,22 @@
       "tags": [
         "fessiers",
         "puissance",
-        "montée"
+        "montée",
+        "hanche"
       ],
       "favori": false,
       "created_at": 1762862400000,
-      "updated_at": 1762862400000
+      "updated_at": 1762862400000,
+      "activites": [
+        "course à pied",
+        "trail",
+        "golf"
+      ]
     },
     {
       "id": 7,
       "nom": "Élévation des mollets debout",
       "categorie": "renforcement",
-      "activite": "trail",
       "groupe_musculaire": "mollets (gastrocnémiens)",
       "niveau": "débutant",
       "equipement": [
@@ -194,17 +218,21 @@
       "tags": [
         "mollets",
         "propulsion",
-        "jambes"
+        "jambes",
+        "amorti"
       ],
       "favori": false,
       "created_at": 1762862400000,
-      "updated_at": 1762862400000
+      "updated_at": 1762862400000,
+      "activites": [
+        "course à pied",
+        "trail"
+      ]
     },
     {
       "id": 8,
       "nom": "Élévation des mollets sur une jambe",
       "categorie": "renforcement",
-      "activite": "trail",
       "groupe_musculaire": "mollets (soléaire)",
       "niveau": "débutant",
       "equipement": [
@@ -221,17 +249,21 @@
         "mollets",
         "cheville",
         "stabilité",
-        "unilatéral"
+        "unilatéral",
+        "prévention"
       ],
       "favori": false,
       "created_at": 1762862400000,
-      "updated_at": 1762862400000
+      "updated_at": 1762862400000,
+      "activites": [
+        "course à pied",
+        "trail"
+      ]
     },
     {
       "id": 9,
-      "nom": "Gainage ventral (planche)",
+      "nom": "Planche",
       "categorie": "renforcement",
-      "activite": "trail",
       "groupe_musculaire": "gainage, abdominaux",
       "niveau": "débutant",
       "equipement": [
@@ -252,13 +284,16 @@
       ],
       "favori": false,
       "created_at": 1762862400000,
-      "updated_at": 1762862400000
+      "updated_at": 1762862400000,
+      "activites": [
+        "course à pied",
+        "trail"
+      ]
     },
     {
       "id": 10,
       "nom": "Fente latérale",
       "categorie": "renforcement",
-      "activite": "trail",
       "groupe_musculaire": "moyen fessier, adducteurs",
       "niveau": "débutant",
       "equipement": [
@@ -279,13 +314,15 @@
       ],
       "favori": false,
       "created_at": 1762862400000,
-      "updated_at": 1762862400000
+      "updated_at": 1762862400000,
+      "activites": [
+        "trail"
+      ]
     },
     {
       "id": 11,
       "nom": "Soulevé de terre jambes tendues",
       "categorie": "renforcement",
-      "activite": "trail",
       "groupe_musculaire": "ischio-jambiers, fessiers, lombaires",
       "niveau": "intermédiaire",
       "equipement": [
@@ -306,13 +343,15 @@
       ],
       "favori": false,
       "created_at": 1762862400000,
-      "updated_at": 1762862400000
+      "updated_at": 1762862400000,
+      "activites": [
+        "trail"
+      ]
     },
     {
       "id": 12,
       "nom": "Rowing haltère un bras",
       "categorie": "renforcement",
-      "activite": "trail",
       "groupe_musculaire": "grand dorsal, rhomboïdes, biceps",
       "niveau": "intermédiaire",
       "equipement": [
@@ -334,13 +373,16 @@
       ],
       "favori": false,
       "created_at": 1762862400000,
-      "updated_at": 1762862400000
+      "updated_at": 1762862400000,
+      "activites": [
+        "trail",
+        "golf"
+      ]
     },
     {
       "id": 13,
       "nom": "Planche latérale",
       "categorie": "renforcement",
-      "activite": "trail",
       "groupe_musculaire": "obliques, carré des lombes",
       "niveau": "débutant",
       "equipement": [
@@ -357,17 +399,21 @@
         "gainage",
         "latéral",
         "isométrie",
-        "hanche"
+        "hanche",
+        "obliques"
       ],
       "favori": false,
       "created_at": 1762862400000,
-      "updated_at": 1762862400000
+      "updated_at": 1762862400000,
+      "activites": [
+        "trail",
+        "golf"
+      ]
     },
     {
       "id": 14,
       "nom": "Mobilité hanche 90/90",
       "categorie": "mobilité",
-      "activite": "trail",
       "groupe_musculaire": "hanches, rotateurs externes",
       "niveau": "débutant",
       "equipement": [
@@ -383,17 +429,22 @@
       "tags": [
         "mobilité",
         "hanche",
-        "rotation"
+        "rotation",
+        "foulée"
       ],
       "favori": false,
       "created_at": 1762862400000,
-      "updated_at": 1762862400000
+      "updated_at": 1762862400000,
+      "activites": [
+        "course à pied",
+        "trail",
+        "golf"
+      ]
     },
     {
       "id": 15,
       "nom": "Mobilité cheville genou-au-mur",
       "categorie": "mobilité",
-      "activite": "trail",
       "groupe_musculaire": "chevilles, mollets (soléaire)",
       "niveau": "débutant",
       "equipement": [
@@ -414,7 +465,11 @@
       ],
       "favori": false,
       "created_at": 1762862400000,
-      "updated_at": 1762862400000
+      "updated_at": 1762862400000,
+      "activites": [
+        "course à pied",
+        "trail"
+      ]
     }
   ],
   "sessions": [
