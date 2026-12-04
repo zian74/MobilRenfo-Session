@@ -181,6 +181,7 @@ function attachExerciseInfo(item) {
     exercise_temps_travail_defaut: ex?.temps_travail_defaut ?? null,
     exercise_repos_defaut: ex?.repos_defaut ?? null,
     exercise_charge_conseille: ex?.charge_conseille ?? '',
+    exercise_description: ex?.description ?? '',
   };
 }
 

@@ -446,6 +446,7 @@ export function buildReadSheet(session, { extraActions = null, readOnly = false 
       it.exercise_media_url ? h('div', { class: 'ri-media' }, mediaPreview(it.exercise_media_url, { small: true })) : null,
       h('div', { class: 'ri-name' }, `${i + 1}. ${itemTitle(it)}`),
       h('div', { class: 'ri-params' }, itemParamsText(it) || '—'),
+      it.exercise_description ? h('div', { class: 'ri-desc' }, it.exercise_description) : null,
       it.notes ? h('div', { class: 'ri-params' }, `Note : ${it.notes}`) : null,
       it.exercise_id && (it.exercise_groupe || it.exercise_niveau)
         ? h('div', { class: 'ri-params' }, [it.exercise_groupe, it.exercise_niveau].filter(Boolean).join(' · '))

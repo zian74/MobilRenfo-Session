@@ -194,7 +194,7 @@ test('sessions: création avec exercices ordonnés, réordonnancement, duplicati
   const alice = await registerUser('sess-alice@test.fr');
   const bob = await registerUser('sess-bob@test.fr');
 
-  const e1 = (await alice.post('/api/exercises', { nom: 'Squat', categorie: 'renforcement', groupe_musculaire: 'quadriceps', equipement: ['poids du corps'], series_defaut: 3, repetitions_defaut: 12, repos_defaut: 60 })).data.exercise;
+  const e1 = (await alice.post('/api/exercises', { nom: 'Squat', categorie: 'renforcement', groupe_musculaire: 'quadriceps', equipement: ['poids du corps'], series_defaut: 3, repetitions_defaut: 12, repos_defaut: 60, description: '1. Pieds largeur épaules\n2. Descendre en gardant le dos droit' })).data.exercise;
   const e2 = (await alice.post('/api/exercises', { nom: 'Pompe', categorie: 'renforcement', groupe_musculaire: 'pectoraux', equipement: ['poids du corps'], series_defaut: 3, repetitions_defaut: 10, repos_defaut: 60 })).data.exercise;
 
   let r = await alice.post('/api/sessions', {
@@ -211,6 +211,8 @@ test('sessions: création avec exercices ordonnés, réordonnancement, duplicati
   assert.equal(r.data.session.items.length, 3);
   assert.ok(r.data.session.duree_estimee > 0);
   assert.equal(r.data.session.items[0].exercise_nom, 'Squat');
+  assert.equal(r.data.session.items[0].exercise_description, '1. Pieds largeur épaules\n2. Descendre en gardant le dos droit');
+  assert.equal(r.data.session.items[2].exercise_description, null);
 
   const itemIds = r.data.session.items.map((i) => i.id);
   r = await alice.put(`/api/sessions/${sId}/reorder`, { order: [itemIds[2], itemIds[0], itemIds[1]] });
