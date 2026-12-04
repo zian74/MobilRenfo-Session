@@ -2,6 +2,7 @@ import { get } from '../api.js';
 import { h, clear, loading, emptyState, mediaPreview } from '../ui.js';
 
 const COUNTDOWN_AVANT = 10;
+const COUNTDOWN_AVANT_EXERCICE_SESSION = 20;
 const TEMPS_PAR_REP = 3;
 
 let activeRun = null;
@@ -90,7 +91,7 @@ export async function renderSessionLive(sessionId) {
       emptyState('Cette session ne contient aucun exercice.', h('a', { class: 'btn primary', href: `#/sessions/${session.id}` }, '← Modifier la session'))));
     return;
   }
-  renderLiveRun({ title: session.nom, steps, countdownAvant: 0, backHash: '#/sessions', retourAuCalme: session.retour_au_calme || '' });
+  renderLiveRun({ title: session.nom, steps, countdownAvant: COUNTDOWN_AVANT_EXERCICE_SESSION, countdownExercice: COUNTDOWN_AVANT_EXERCICE_SESSION, backHash: '#/sessions', retourAuCalme: session.retour_au_calme || '' });
 }
 
 export async function renderExerciseLive(exerciseId) {
@@ -122,7 +123,7 @@ export async function renderExerciseLive(exerciseId) {
   renderLiveRun({ title: ex.nom, steps, countdownAvant: delai, backHash: `#/exercices/${exerciseId}`, retourAuCalme: '' });
 }
 
-function renderLiveRun({ title, steps, countdownAvant, backHash, retourAuCalme = '' }) {
+function renderLiveRun({ title, steps, countdownAvant, countdownExercice = 0, backHash, retourAuCalme = '' }) {
   const main = document.getElementById('app-main');
   const run = {
     audio: createAudio(),
@@ -289,6 +290,11 @@ function renderLiveRun({ title, steps, countdownAvant, backHash, retourAuCalme =
     else { run.si += 1; startWork(); }
   }
 
+  function startExercise() {
+    if (countdownExercice > 0) startCountdown(countdownExercice, 'intro');
+    else startWork();
+  }
+
   function nextExercise() {
     if (run.ei >= steps.length - 1) {
       run.phase = 'done';
@@ -300,7 +306,7 @@ function renderLiveRun({ title, steps, countdownAvant, backHash, retourAuCalme =
     }
     run.ei += 1;
     run.si = 1;
-    startWork();
+    startExercise();
   }
 
   function skipExercise() {
@@ -312,7 +318,7 @@ function renderLiveRun({ title, steps, countdownAvant, backHash, retourAuCalme =
     }
     run.ei += 1;
     run.si = 1;
-    startWork();
+    startExercise();
   }
 
   function tick() {
